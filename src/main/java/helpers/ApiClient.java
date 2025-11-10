@@ -31,4 +31,23 @@ public class ApiClient {
         return request.get(endpoint);
     }
 
+    public static Response putRequest(String endpoint, Object body, Map<String, Object> headers){
+        RequestSpecification request = baseRequest();
+        if(headers != null){
+            request.headers(headers);
+        }
+        if(body != null){
+            request.body(body);
+        }
+        return request.put(endpoint);
+    }
+
+    public static Response deleteRequest(String endpoint, Map<String, Object> headers){
+        RequestSpecification request = baseRequest();
+        if(headers != null){
+            request.headers(headers);
+        }
+        return request.delete(endpoint);
+    }
+
 }
